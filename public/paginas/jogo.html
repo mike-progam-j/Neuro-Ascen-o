@@ -3,15 +3,16 @@
 <head>
     <title>Neuro Ascenção</title>
     <link rel="stylesheet" href="jogo.css">
+    <script src="jogo.js" defer></script>
 </head>
 <body>
     <main>
         <div id="cabecalho">
-            <h1>Questão</h1>
+            <h1 id="questoes">Questão</h1>
         </div>
         <div id="cartao">
             <div id="enunciado">
-                <p>um homem viaja da sua cidade para outra com seu carro, o distancia do percurso é de 270km sabendo que a viagem levou 3 horas, qual a velocidade media do carro?</p>
+                <p id="texto_enunciado">10+2=?</p>
             </div>
             <div id="skin_input">            
                 <input type="text" id="dados_resposta" name="resposta" placeholder="digite sua resposta">
