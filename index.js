@@ -11,17 +11,21 @@ app.post('/account', (req, res)=>{
 	//pegando os dados da conta do cliente
 	const dados = req.body
 
-	//os dados s'tem 2 informações, o nome e a senha, se tiver algo a mais na variavel dados vai retornar o erro 400
+	//os dados só tem 2 informações, o nome e a senha, se tiver algo a mais na variavel dados vai retornar o erro 400
 	if(Object.keys(dados).length > 2){return res.status(400).json({erro: "dados invalidos"})}
 
 	//aqui é um codigo pra verificar se o nome ou senha estao vazios, e logo em seguida se
 	//o nome do usuario começa com espaço ou varios espaços consecutivos
 
-	let validacao
-	function verificacao(nome,senha){}
+	function verificacao(str){
+		for(let i = 0; i<Object.keys(str).length; i++){
+			if(str[i]==="/" || str[i] === "\\"){return res.status(400).json({erro:  "não use os caracteres '/' e '\\'"})}
+		}
+	}
+	verificacao(dados.username)
 	if(!dados.username || !dados.senha){return res.status(400).json({erro: "preencha os dados do formulário"})}
-	else if(dados.username[0] === " "){return res.status(400).json({erro: "evite que seu nome começe com um espaço ou tenha varios espaços consecutivos"})}
 
+	console.log(dados)
 	res.status(200).send("sucess")
 })
 
